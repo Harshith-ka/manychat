@@ -1,0 +1,117 @@
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.analytics-card {
+  padding: 1.5rem;
+  min-height: 400px;
+}
+
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.metric-group {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.metric-label {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.funnel-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.funnel-level {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.funnel-bar-container {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  height: 40px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.funnel-bar {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding-left: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+  transition: width 1s ease-out;
+}
+
+.funnel-conversion {
+  width: 60px;
+  font-size: 0.8rem;
+  color: var(--highlight);
+  font-weight: 700;
+  text-align: right;
+}
+
+.platform-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.platform-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.platform-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.platform-progress-bg {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  height: 6px;
+  border-radius: 100px;
+  margin: 0 1.5rem;
+}
+
+.platform-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 100px;
+}

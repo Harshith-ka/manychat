@@ -1,0 +1,169 @@
+.flows-container {
+  height: calc(100vh - var(--topbar-height) - 4rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.flows-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.canvas-container {
+  flex: 1;
+  position: relative;
+  background-image: 
+    radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: crosshair;
+}
+
+.flow-node {
+  position: absolute;
+  width: 220px;
+  padding: 1rem;
+  z-index: 10;
+  cursor: move;
+  transition: box-shadow 0.2s;
+}
+
+.flow-node:hover {
+  box-shadow: 0 0 20px rgba(0,0,0,0.5), 0 0 10px var(--primary-glow);
+}
+
+.flow-node.trigger { border-left: 4px solid var(--highlight); }
+.flow-node.message { border-left: 4px solid var(--primary); }
+.flow-node.condition { border-left: 4px solid var(--accent); }
+
+.node-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.node-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.node-content {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  background: rgba(0,0,0,0.2);
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.node-port {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--text-dim);
+  border: 2px solid var(--bg-deep);
+  border-radius: 50%;
+}
+
+.node-port.input { top: 50%; left: -6px; transform: translateY(-50%); }
+.node-port.output { top: 50%; right: -6px; transform: translateY(-50%); }
+.node-port.output.true { top: 30%; right: -6px; background: #10b981; }
+.node-port.output.false { top: 70%; right: -6px; background: #ef4444; }
+
+.canvas-overlay {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 20;
+}
+
+.overlay-tool {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.overlay-tool:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.connections-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.connection-line {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2;
+  stroke-dasharray: 5, 5;
+  animation: flowLine 20s linear infinite;
+}
+
+@keyframes flowLine {
+  to { stroke-dashoffset: -100; }
+}
+
+.prebuilt-drawer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10, 11, 24, 0.95);
+  backdrop-filter: var(--glass-blur);
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--border);
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 30;
+}
+
+.prebuilt-drawer.open {
+  transform: translateY(0);
+}
+
+.template-grid {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.template-card {
+  min-width: 200px;
+  padding: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.template-card:hover {
+  border-color: var(--primary);
+}

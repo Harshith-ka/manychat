@@ -1,0 +1,87 @@
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.5rem;
+}
+
+.campaign-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.campaign-image {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--bg-card);
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border);
+}
+
+.campaign-type-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: white;
+  z-index: 2;
+}
+
+.campaign-stats {
+  display: flex;
+  gap: 1.5rem;
+  margin: 1.25rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.campaign-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.campaign-stat-value {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.campaign-stat-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.campaign-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.referral-leaderboard {
+  margin-top: 2.5rem;
+}
+
+.leaderboard-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.leaderboard-rank {
+  width: 30px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
